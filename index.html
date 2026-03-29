@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار دارات التقويم غير المحكومة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: right;
+        }
+
+        .quiz-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .quiz-header h2 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            border: 1px solid #cbd5e1;
+        }
+
+        label:hover {
+            background-color: #e2e8f0;
+            transform: translateX(-5px);
+        }
+
+        input[type="radio"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        .result-container {
+            text-align: center;
+            display: none;
+        }
+
+        .result-container h2 {
+            font-size: 2rem;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .result-container p {
+            font-size: 1.2rem;
+            color: #475569;
+        }
+
+        .restart-btn {
+            background-color: #10b981;
+        }
+
+        .restart-btn:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container" id="quiz">
+        <div class="quiz-header">
+            <h2 id="question">نص السؤال هنا</h2>
+        </div>
+        <ul>
+            <li>
+                <label>
+                    <input type="radio" name="answer" id="a" class="answer">
+                    <span id="a_text">الخيار الأول</span>
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input type="radio" name="answer" id="b" class="answer">
+                    <span id="b_text">الخيار الثاني</span>
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input type="radio" name="answer" id="c" class="answer">
+                    <span id="c_text">الخيار الثالث</span>
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input type="radio" name="answer" id="d" class="answer">
+                    <span id="d_text">الخيار الرابع</span>
+                </label>
+            </li>
+        </ul>
+        <button id="submit">التالي</button>
+    </div>
+
+    <div class="quiz-container result-container" id="result-box">
+        <h2 id="score-text">النتيجة</h2>
+        <p id="score-details">لقد أجبت بشكل صحيح على X من Y أسئلة.</p>
+        <button class="restart-btn" id="restart">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "ما هو العنصر الأساسي المستخدم في دارات التقويم غير المحكومة؟",
+                a: "المحول الكهربائي",
+                b: "الثنائي (Diode)",
+                c: "المقاومة",
+                d: "المكثف",
+                correct: "b",
+            },
+            {
+                question: "في مقوم نصف موجة أحادي الطور، ما هي قيمة أقصى جهد عكسي (PIV) يسقط على الثنائي؟",
+                a: "Vm",
+                b: "2Vm",
+                c: "0.5Vm",
+                d: "Vm / π",
+                correct: "a",
+            },
+            {
+                question: "ما هو أقصى جهد عكسي (PIV) مسلط على أي من الثنائيين في مقوم موجة كاملة مع محول نقطة وسط؟",
+                a: "Vm",
+                b: "Vm / 2",
+                c: "2Vm",
+                d: "صفر",
+                correct: "c",
+            },
+            {
+                question: "كم عدد الثنائيات المستخدمة في دارة مقوم القنطرة ذو الموجة الكاملة؟",
+                a: "ثنائي واحد",
+                b: "ثنائيان",
+                c: "ثلاثة ثنائيات",
+                d: "أربعة ثنائيات",
+                correct: "d",
+            },
+            {
+                question: "ما هو تردد إشارة الخرج في مقوم نصف موجة أحادي الطور مقارنة بإشارة الدخل؟",
+                a: "مساوٍ لتردد إشارة الدخل",
+                b: "ضعف تردد إشارة الدخل",
+                c: "نصف تردد إشارة الدخل",
+                d: "لا يمكن تحديده",
+                correct: "a",
+            }
+        ];
+
+        const quiz = document.getElementById('quiz');
+        const resultBox = document.getElementById('result-box');
+        const answerEls = document.querySelectorAll('.answer');
+        const questionEl = document.getElementById('question');
+        const a_text = document.getElementById('a_text');
+        const b_text = document.getElementById('b_text');
+        const c_text = document.getElementById('c_text');
+        const d_text = document.getElementById('d_text');
+        const submitBtn = document.getElementById('submit');
+        const restartBtn = document.getElementById('restart');
+        const scoreText = document.getElementById('score-text');
+        const scoreDetails = document.getElementById('score-details');
+
+        let currentQuiz = 0;
+        let score = 0;
+
+        loadQuiz();
+
+        function loadQuiz() {
+            deselectAnswers();
+            const currentQuizData = quizData[currentQuiz];
+            questionEl.innerText = currentQuizData.question;
+            a_text.innerText = currentQuizData.a;
+            b_text.innerText = currentQuizData.b;
+            c_text.innerText = currentQuizData.c;
+            d_text.innerText = currentQuizData.d;
+        }
+
+        function deselectAnswers() {
+            answerEls.forEach(answerEl => answerEl.checked = false);
+        }
+
+        function getSelected() {
+            let answer;
+            answerEls.forEach(answerEl => {
+                if(answerEl.checked) {
+                    answer = answerEl.id;
+                }
+            });
+            return answer;
+        }
+
+        submitBtn.addEventListener('click', () => {
+            const answer = getSelected();
+            
+            if(answer) {
+                if(answer === quizData[currentQuiz].correct) {
+                    score++;
+                }
+
+                currentQuiz++;
+
+                if(currentQuiz < quizData.length) {
+                    loadQuiz();
+                } else {
+                    quiz.style.display = 'none';
+                    resultBox.style.display = 'block';
+                    
+                    let percentage = (score / quizData.length) * 100;
+                    if(percentage === 100) {
+                        scoreText.innerText = "ممتاز! 🌟";
+                    } else if (percentage >= 60) {
+                        scoreText.innerText = "عمل جيد! 👍";
+                    } else {
+                        scoreText.innerText = "حاول مرة أخرى! 💡";
+                        scoreText.style.color = "#ef4444";
+                    }
+                    
+                    scoreDetails.innerText = `لقد أجبت بشكل صحيح على ${score} من أصل ${quizData.length} أسئلة.`;
+                }
+            } else {
+                alert("الرجاء اختيار إجابة قبل الانتقال للسؤال التالي!");
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            score = 0;
+            currentQuiz = 0;
+            resultBox.style.display = 'none';
+            quiz.style.display = 'block';
+            scoreText.style.color = "#10b981"; // Reset color
+            loadQuiz();
+        });
+    </script>
+</body>
+</html>
